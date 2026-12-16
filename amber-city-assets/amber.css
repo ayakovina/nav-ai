@@ -96,3 +96,27 @@ a{color:inherit;text-decoration:none}.top{gap:8px}.profile{height:56px;transitio
 @media(max-width:650px){.ai-visible .ai-pill:before{width:38px}}
 
 .top>.favorite-external+.profile{margin-left:-2px}
+
+/* Text is revealed by typing after the panel opens. */
+.ai-pill .ai-copy{transform:none;transition:opacity 120ms ease;transition-delay:0ms}
+.ai-visible .ai-copy{transition-delay:0ms}
+
+.ai-copy::after{content:'';display:inline-block;width:1px;height:1em;margin-left:3px;background:currentColor;flex-shrink:0;animation:typing-caret .65s step-end infinite}
+@keyframes typing-caret{0%,100%{opacity:1}50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ai-copy::after{animation:none}}
+
+.ai-copy.typing-done::after{visibility:hidden;animation:none}
+
+.ai-copy::after{background:rgba(190,190,190,.5)}
+
+.ai-copy.typing-done::after{visibility:visible;animation:typing-caret .65s step-end infinite}
+.ai-pill .ai-copy{right:42px}
+@media(prefers-reduced-motion:reduce){.ai-copy.typing-done::after{animation:none}}
+
+.ai-copy::after,.ai-copy.typing-done::after{background:currentColor;animation:typing-caret-soft 1.4s ease-in-out infinite}
+@keyframes typing-caret-soft{0%,100%{opacity:.9}50%{opacity:.15}}
+@media(prefers-reduced-motion:reduce){.ai-copy::after,.ai-copy.typing-done::after{animation:none;opacity:.7}}
+
+.ai-copy::after,.ai-copy.typing-done::after{animation:typing-caret-mac 1s step-end infinite}
+@keyframes typing-caret-mac{0%,100%{opacity:1}50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ai-copy::after,.ai-copy.typing-done::after{animation:none;opacity:1}}
