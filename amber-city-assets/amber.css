@@ -66,3 +66,31 @@ a{color:inherit;text-decoration:none}.top{gap:8px}.profile{height:56px;transitio
 .ai-pill:before{padding:1.25px;right:-1.25px;top:-1.25px;height:38.5px;width:38.5px;border-radius:19.25px}.ai-visible .ai-pill:before{width:calc(38.5px + var(--ai-distance))}@media(max-width:650px){.ai-visible .ai-pill:before{width:38.5px}}
 
 .orange{background:radial-gradient(1166.16% 151.98% at -5.84% 106.58%,#ac400f 0%,#dd7921 100%);box-shadow:inset 1px 1px 2px rgba(255,255,255,.31),inset -1px -1px 2px rgba(33,41,48,.42);color:#fff}
+
+/* Hide the right end of the outline underneath the sphere. The base ring
+   stays continuous; only the highlight moves back and forth on the left. */
+.ai-pill:before{clip-path:inset(0 19.25px 0 0);background:conic-gradient(from var(--ai-angle),#dd79214a 0deg,#dd79214a 210deg,#ff7f1be6 285deg,#dd79214a 355deg,#dd79214a 360deg)}
+.ai-visible .ai-pill:before{animation:ai-border-return 3.2s ease-in-out infinite alternate}
+@keyframes ai-border-return{from{--ai-angle:70deg}to{--ai-angle:230deg}}
+@media(prefers-reduced-motion:reduce){.ai-visible .ai-pill:before{animation:none}}
+
+/* Full continuous outer contour, including the complete sphere end. */
+.ai-pill:before{clip-path:none;right:-1.25px;top:-1.25px;border-radius:19.25px}
+.ai-pill .sphere-mask video{filter:none;opacity:1;mix-blend-mode:normal;image-rendering:auto;backface-visibility:hidden;transform:translate3d(-50%,-50%,0)}
+
+/* Overscan removes the source's bright fringe; retain the 36px circle. */
+.ai-pill .sphere-mask{right:-1px;width:36px;height:36px;isolation:isolate;overflow:hidden;border-radius:50%;clip-path:circle(18px at center)}
+.ai-pill .sphere-mask video{width:54.5px;height:54.5px;max-width:none;object-fit:cover}
+.ai-pill .ai-copy{right:43px}
+
+/* Centered 36px slot; the sphere gets 2px breathing room when expanded. */
+.ai-pill .sphere-mask{right:0;top:0;width:36px;height:36px;transform:scale(1);transform-origin:center;transition:transform 400ms var(--motion-ease);will-change:transform}
+.ai-pill .sphere-mask video{width:52.5px;height:52.5px}
+.ai-visible .ai-pill .sphere-mask{transform:scale(.888888889)}
+.ai-pill .ai-copy{right:44px}
+@media(prefers-reduced-motion:reduce){.ai-pill .sphere-mask{transition:none}}
+
+/* Whole-pixel outer ring for a clean circular end in every state. */
+.ai-pill:before{padding:1px;right:-1px;top:-1px;bottom:auto;width:38px;height:38px;border-radius:19px;clip-path:none;box-sizing:border-box}
+.ai-visible .ai-pill:before{width:calc(38px + var(--ai-distance))}
+@media(max-width:650px){.ai-visible .ai-pill:before{width:38px}}
